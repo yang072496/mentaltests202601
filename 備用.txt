@@ -1,0 +1,13 @@
+function createResetButton() {
+    if (document.getElementById('debug-reset-btn')) return;
+    const resetBtn = document.createElement('button');
+    resetBtn.id = 'debug-reset-btn';
+    resetBtn.innerText = "【除錯用：點擊重置記憶回一週目】";
+    resetBtn.style.position = 'fixed'; resetBtn.style.bottom = '10px'; resetBtn.style.left = '50%'; resetBtn.style.transform = 'translateX(-50%)'; resetBtn.style.zIndex = '10000';
+    resetBtn.onclick = function() { localStorage.clear(); alert("已完全清除，網頁已重設為一週目！"); location.reload(); };
+    document.body.appendChild(resetBtn);
+}
+
+
+
+

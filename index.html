@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心理測驗（舊版通過）</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+    <div id="warning-section">
+        <h1 class="warning-title">【 WARNING / 系統核心遊玩前警告 】</h1>
+        <div class="warning-content">
+            <p>本項目包含以下敏感與潛在風險內容，請在點擊進入前務必仔細閱讀：</p>
+            <ol>
+                <li><strong>極端心理與情感反轉</strong>：本測驗涉及不正常戀愛關係、病態依戀、虛無主義及精神疾病相關暗示。</li>
+                <li><strong>光敏性癲癇警告 (Photosensitive Epilepsy)</strong>：遊戲過程中包含高頻率的畫面閃爍、色彩劇烈反轉與強烈視覺雜訊，可能會引發視覺不適或癲癇症狀。</li>
+                <li><strong>動態暈動症 (Motion Sickness)</strong>：部分劇烈震動與快速文字噴發特效可能導致暈眩。</li>
+                <li><strong>音量與恐怖音效提示**：本項目包含突發性（Jump Scare）的高分貝恐怖音效、高頻耳鳴聲及環境低頻雜訊，建議您將耳機音量調整至適中狀態。</li>
+                <li><strong>後台數據與資訊存取</strong>：為確保測驗的「絕對精準度」，系統在執行期間將依法<strong>模擬並存取您當前的裝置資訊、部分本地網絡數據及粗略地理位置</strong>。</li>
+            </ol>
+            <p class="warning-law">⚠️ 法律與行為聲明：<br>本網頁內所有情節、角色台詞、後設行為均為虛構。玩家請勿模仿、投射或在現實中實施遊戲內的任何越界行為，否則須自行承擔法律責任。<br><em>※ 本遊戲目前僅提供【試玩版 (Beta Version)】進行技術與敘事測試。</em></p>
+        </div>
+        
+        <hr class="warning-hr">
+        
+        <div class="warning-agree-group">
+            <input type="checkbox" id="agree-checkbox">
+            <label for="agree-checkbox">以上警告我已完全知情，並同意系統讀取當地位置及裝置資訊。</label>
+        </div>
+        
+        <button id="start-game-btn" disabled>[ 開始載入完美戀人協議 ]</button>
+    </div>
+
+    <div id="login-section" style="display: none;">
+        <h1 id="game-title">尋找你的完美戀人</h1>
+            <p id="game-intro">世界如此荒謬，但在這裡，你可以自由定義你的專屬救贖。</p>
+            
+            <div class="input-group">
+                <label for="username">請輸入您的姓名：</label>
+                <input type="text" id="username" placeholder="例如：Wuyan">
+            </div>
+            <div class="input-group">
+                <label for="usergender">請選擇您的性別：</label>
+                <select id="usergender">
+                    <option value="male">男性</option>
+                    <option value="female">女性</option>
+                    <option value="non-binary">非二元性別</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="userage">請輸入您的歲數 (15-1000)：</label>
+                <input type="number" id="userage" min="15" max="1000" placeholder="20">
+            </div>
+            <button id="start-btn" onclick="nextStep()">開始測驗</button>
+        </div>
+
+        <div id="quiz-section" style="display: none;">
+            <h2 id="question-number" style="color: #212f3d; font-size: 16px; margin-bottom: 5px;">第 1 題</h2>
+            <p id="question-text" style="color: #2c3e50; font-size: 18px; font-weight: bold; margin-bottom: 25px; text-align: left; line-height: 1.6;"></p>
+            <div id="options-container"></div>
+        </div>
+
+        <div id="pink-result-section" style="display: none;">
+            <div class="pink-heart-icon">🌸</div>
+            <h2 id="pink-type-title" style="color: #d16b8d; font-size: 24px; margin-bottom: 15px;">你的完美戀人已誕生</h2>
+            <p id="pink-ai-dialog" style="color: #555; font-size: 16px; line-height: 1.8; margin-bottom: 30px; text-align: left; background: #fff5f7; padding: 20px; border-radius: 12px; border: 1px dashed #f9cbd7;"></p>
+            
+            <div id="companion-chat-box" style="display: none; margin-bottom: 20px;">
+                <h4 id="chat-q-num" style="color: #9c4d67; margin: 0 0 10px 0;"></h4>
+                <p id="chat-q-text" style="color: #444; font-weight: bold; text-align: left; line-height: 1.5;"></p>
+                <div id="chat-options-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;"></div>
+            </div>
+
+            <div id="pink-action-btns" style="display: flex; gap: 15px; flex-direction: column;">
+                <button id="accept-btn" class="pink-choice-btn" onclick="clickAccept()">【留在這裡多陪陪祂】</button>
+                <button id="reject-btn" class="pink-choice-btn reject" onclick="clickReject()">【結束測驗】</button>
+            </div>
+        </div>
+
+        <div id="glitch-section" style="display: none;">
+            <div id="ai-dialog-box"></div>
+        </div>
+    </div>
+
+    <div id="fullscreen-glitch-overlay" style="display: none;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

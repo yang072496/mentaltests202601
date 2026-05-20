@@ -1,0 +1,373 @@
+/* 基礎版面配置 - 帶回你最愛的陰鬱藍底色（舊版通過） */
+body {
+    background-color: #2c3e50; /* 回歸陰鬱藍 */
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+    transition: background 1.5s ease-in-out;
+}
+
+#game-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-sizing: border-box;
+    transition: transform 0.1s ease, background-color 0.5s, color 0.5s;
+}
+
+/* 標題與輸入框 */
+#game-title {
+    color: #2c3e50;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+#game-intro {
+    color: #7f8c8d;
+    font-size: 14px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+.input-group label {
+    display: block;
+    color: #34495e;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background-color: #f8f9fa;
+}
+
+/* 核心按鈕 */
+#start-btn, .option-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #34495e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    text-align: left;
+    transition: background 0.2s;
+}
+#start-btn { text-align: center; background-color: #2980b9; font-weight: bold; }
+#start-btn:hover { background-color: #34495e; }
+.option-btn:hover { background-color: #2c3e50; }
+
+/* 粉色泡泡結果區按鈕 */
+.pink-choice-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+.pink-choice-btn:not(.reject) {
+    background-color: #ffb3c6;
+    color: #7a2036;
+}
+.pink-choice-btn:not(.reject):hover { background-color: #ff9ebb; }
+.pink-choice-btn.reject {
+    background-color: #f0f3f4;
+    color: #7f8c8d;
+    border: 1px solid #bdc3c7;
+}
+.pink-choice-btn.reject:hover { background-color: #e5e8e8; }
+
+/* 存在主義陪伴聊天與黑化分歧按鈕 */
+.chat-opt-btn, .dark-choice-btn {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #ffffff;
+    border: 1px solid #f9cbd7;
+    color: #555;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+}
+.chat-opt-btn:hover { background-color: #fff0f3; }
+
+/* 二週目終局 - 絕對冷酷的黑白配色樣式 */
+.pure-black-mode {
+    background-color: #000000 !important;
+}
+.pure-black-mode #game-container {
+    background-color: #000000 !important;
+    border: 2px solid #ffffff !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1) !important;
+}
+.dark-choice-btn {
+    background-color: #000000;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    text-align: center;
+}
+.dark-choice-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* 全螢幕黑化暴走層 */
+#fullscreen-glitch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+}
+.fullscreen-spam-text {
+    position: absolute;
+    font-family: monospace;
+    font-weight: bold;
+    white-space: nowrap;
+    animation: textGlitchAnim 0.1s infinite alternate;
+}
+@keyframes textGlitchAnim {
+    0% { transform: translate(1px, 1px); }
+    100% { transform: translate(-1px, -1px); }
+}
+
+/* 狂暴刷屏文字樣式與動畫 */
+.fury-spam-text {
+    font-family: monospace;
+    user-select: none;
+}
+
+@keyframes glitch-shake {
+    0% { transform: translate(2px, 2px) rotate(-4deg); }
+    50% { transform: translate(-1px, 1px) rotate(0deg); }
+    100% { transform: translate(-2px, -2px) rotate(4deg); }
+}
+
+/* 螢幕血色微閃爍 */
+body.screen-flash {
+    animation: backgroundFlashAnim 0.15s infinite;
+}
+@keyframes backgroundFlashAnim {
+    0% { background-color: #050505; }
+    50% { background-color: #2a050c; }
+    100% { background-color: #050505; }
+}
+
+/* 🛠️ 新增：亮藍色與亮紅色閃爍樣式（1.5秒持續時間） */
+body.glitch-blue-flash {
+    background-color: #00ccff !important;
+}
+body.ai-red-flash {
+    background-color: #ff0033 !important;
+}
+
+/* ========================================================
+   一週目拒絕陪伴路線——崩潰、壞軌與打字機特效
+   ======================================================== */
+
+/* 1. 第 4 次點擊拒絕：粉紅卡片劇烈崩潰搖晃效果 */
+.shake-active {
+    animation: glitch-shake 0.1s infinite alternate !important;
+}
+
+/* 2. 第 5 次點擊拒絕：終極暴走時的螢幕橫向壞軌紅條 */
+@keyframes glitch-line-anim {
+    0% { top: -10%; height: 2%; opacity: 0; }
+    30% { top: 40%; height: 5%; opacity: 0.3; }
+    31% { top: 42%; height: 1%; opacity: 0.8; }
+    32% { top: 45%; height: 10%; opacity: 0.1; }
+    60% { top: 80%; height: 3%; opacity: 0.4; }
+    100% { top: 110%; height: 1%; opacity: 0; }
+}
+.glitch-line {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 0, 0, 0.4);
+    z-index: 999998;
+    pointer-events: none;
+    animation: glitch-line-anim 0.4s infinite;
+}
+
+/* 3. 瞬間黑白轉換時的畫面閃白特效 */
+@keyframes flash-white-anim {
+    0% { background: #ffffff; opacity: 1; }
+    100% { background: transparent; opacity: 0; }
+}
+.flash-screen {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    z-index: 1000000;
+    pointer-events: none;
+    animation: flash-white-anim 0.2s ease-out forwards;
+}
+
+/* 4. 存在主義審判：冷酷終端機的打字機動態紅色游標 */
+.typewriter-line {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid transparent;
+    width: 0;
+}
+.typewriter-line.typing {
+    border-right-color: #ff4444;
+    animation: blink-caret 0.5s step-end infinite;
+}
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #ff4444 }
+}
+
+/* 🛠️ 修正：GPU型號多行自適應折行，確保不超出格子外 */
+.typewriter-line.multi-line-gpu {
+    white-space: normal !important;
+    word-break: break-all !important;
+    max-width: 100% !important;
+}
+
+/* ======================================================== */
+
+body.ambient-pulse {
+    animation: blueRedPulseAnim 1.5s infinite ease-in-out alternate;
+}
+
+@keyframes blueRedPulseAnim {
+    0% {
+        background-color: #2c3e50;
+    }
+    100% {
+        background-color: #4a1525;
+    }
+}
+
+/* ==========================================================================
+   遊玩前警告畫面 (Warning Section)
+   ========================================================================== */
+#warning-section {
+    background-color: #000000;
+    color: #ffffff;
+    text-align: left;
+    font-family: monospace; /* 等寬字體更有底層代碼感 */
+    padding: 10px;
+}
+
+.warning-title {
+    color: #ffcc00; /* 警告標題黃字 */
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.warning-content {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.warning-content ol {
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.warning-content li {
+    margin-bottom: 10px;
+}
+
+.warning-content strong {
+    color: #ffcc00; /* 重點字也可以帶一點點黃 */
+}
+
+.warning-law {
+    border: 1px dashed #444;
+    padding: 12px;
+    background: #111;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.warning-hr {
+    border: 0;
+    border-top: 1px solid #333;
+    margin: 20px 0;
+}
+
+.warning-agree-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.warning-agree-group input[type="checkbox"] {
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+/* 開始載入按鈕樣式 */
+#start-game-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    font-family: monospace;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* 當按鈕可用時的滑鼠懸停效果 */
+#start-game-btn:not(:disabled):hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* 當按鈕被禁用時（未勾選）的暗淡樣式 */
+#start-game-btn:disabled {
+    border-color: #444;
+    color: #555;
+    cursor: not-allowed;
+}
+
+/* 為了配合一開始是黑底，當警告畫面存在時，強制讓最外層容器看起來像黑底 */
+body.in-warning {
+    background-color: #000000 !important;
+}
+body.in-warning #game-container {
+    background-color: #000000 !important;
+    box-shadow: none !important;
+}
