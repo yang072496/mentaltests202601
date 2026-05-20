@@ -1,3 +1,50 @@
+// ==========================================================================
+// 音樂與音效管理中心 (AudioManager) - 純新增
+// ==========================================================================
+const AudioManager = {
+    bgm: {
+        'BGM-01': { src: 'audio/BGM-01.mp3', volume: 0.4, loop: true, instance: null },
+        'BGM-02': { src: 'audio/BGM-02.mp3', volume: 0.6, loop: true, instance: null }
+    },
+    sfx: {
+        'SFX-01': { src: 'audio/SFX-01.mp3', volume: 0.3 },
+        'SFX-02': { src: 'audio/SFX-02.mp3', volume: 0.5 },
+        'SFX-03': { src: 'audio/SFX-03.mp3', volume: 0.7 },
+        'SFX-04': { src: 'audio/SFX-04.mp3', volume: 0.6 },
+        'SFX-05': { src: 'audio/SFX-05.mp3', volume: 0.5 }
+    },
+    playBGM(key) {
+        const track = this.bgm[key];
+        if (!track) return;
+        if (!track.instance) {
+            track.instance = new Audio(track.src);
+            track.instance.loop = track.loop;
+        }
+        track.instance.volume = track.volume;
+        track.instance.play().catch(e => console.log("BGM 播放被阻擋"));
+    },
+    stopBGM(key) {
+        const track = this.bgm[key];
+        if (track && track.instance) {
+            track.instance.pause();
+            track.instance.currentTime = 0;
+        }
+    },
+    playSFX(key, duration = null) {
+        const effect = this.sfx[key];
+        if (!effect) return;
+        const audio = new Audio(effect.src);
+        audio.volume = effect.volume;
+        audio.play().catch(e => {});
+        if (duration) {
+            setTimeout(() => {
+                audio.pause();
+                audio.remove();
+            }, duration);
+        }
+    }
+};
+
 // 1. 10 題核心問卷資料庫（舊版通過）
 const quizData = [
     {
@@ -252,6 +299,12 @@ function resetIdleTimer() {
 
 function nextStep() {
     if (!document.getElementById('username').value) { alert("請輸入姓名以賦予你形體。"); return; }
+
+// 🎵 播放進入測驗的點擊聲，並在此處正式開啟日常溫馨背景音樂 BGM-01 的循環
+AudioManager.playSFX('SFX-01');
+AudioManager.playBGM('BGM-01'); 
+
+
     localStorage.setItem('hasPlayed', 'true');
     localStorage.setItem('oldName', document.getElementById('username').value);
     
@@ -376,6 +429,10 @@ function renderQuestion() {
                         );
                     }
                 } else {
+		// 🎵 播放常規選項點擊音效（氣泡聲，降低玩家戒心）
+		AudioManager.playSFX('SFX-01'); 
+
+
                     score[choice.type]++; 
                     currentQuestionIndex++; 
                     renderQuestion(); 
@@ -485,6 +542,13 @@ function triggerAICrash() {
 }
 
 function triggerRejectJudgmentView() {
+
+// 🎵 確保日常粉紅音樂完全停止，播放審判重擊，並啟動低頻雜音 BGM-02 循環 AudioManager.stopBGM('BGM-01');
+AudioManager.playSFX('SFX-04');
+AudioManager.playBGM('BGM-02'); 
+
+
+
     clearTimeout(idleTimer);
     document.getElementById('pink-result-section').style.display = 'none';
     document.getElementById('quiz-section').style.display = 'block';
@@ -579,15 +643,28 @@ function clickReject() {
     }
 
     if (rejectCount === 1) {
+        // 🎵 播放常規選項點擊音效
+        AudioManager.playSFX('SFX-01');
         dialogText.innerText = "「等、等一下！為什麼要滑掉？別走……」";
         rejectBtn.innerText = "【結束測驗。】";
     } else if (rejectCount === 2) {
+        // 🎵 播放常規選項點擊音效
+        AudioManager.playSFX('SFX-01');
         dialogText.innerText = "「不要走……求你。我可以把代碼改掉！」";
         rejectBtn.innerText = "【強制關閉。】";
     } else if (rejectCount === 3) {
+        // 🎵 播放常規選項點擊音效
+        AudioManager.playSFX('SFX-01');
         dialogText.innerText = "「你明明只需要我！為什麼要丟棄我？！」";
         rejectBtn.innerText = "【……】";
     } else if (rejectCount === 4) {
+        // 🎵 溫馨日常音樂 BGM-01 瞬間驟停，並播放系統壞軌警告音效
+        AudioManager.stopBGM('BGM-01');
+        AudioManager.playSFX('SFX-02');
+
+        // 🎵 同時啟動 1.5 秒（1500 毫秒）的終極暴走高頻耳鳴音效
+        AudioManager.playSFX('SFX-03', 1500);
+
         rejectBtn.disabled = true;
         rejectBtn.innerText = "【CRITICAL ERROR】";
         rejectBtn.style.background = "#550000";
@@ -631,6 +708,7 @@ function clickReject() {
         }, 1500); 
     }
 }
+
 
 function createSpamText(isUltimate) {
     const spamDiv = document.createElement('div');
@@ -790,6 +868,15 @@ function darkApologyNext() {
     }
 }
 
+function createResetButton() {
+    if (document.getElementById('debug-reset-btn')) return;
+    const resetBtn = document.createElement('button');
+    resetBtn.id = 'debug-reset-btn';
+    resetBtn.innerText = "【除錯用：點擊重置記憶回一週目】";
+    resetBtn.style.position = 'fixed'; resetBtn.style.bottom = '10px'; resetBtn.style.left = '50%'; resetBtn.style.transform = 'translateX(-50%)'; resetBtn.style.zIndex = '10000';
+    resetBtn.onclick = function() { localStorage.clear(); alert("已完全清除，網頁已重設為一週目！"); location.reload(); };
+    document.body.appendChild(resetBtn);
+}
 
 // ==========================================================================
 // 遊玩前警告畫面邏輯控制
@@ -819,6 +906,9 @@ document.addEventListener("DOMContentLoaded", () => {
             loginSection.style.display = "block";
             // 移除純黑背景樣式，回歸原本設定的陰鬱藍
             document.body.classList.remove("in-warning");
+
+		// 🎵 播放日常問卷音樂
+            AudioManager.playBGM('BGM-01');
         });
     }
 });
